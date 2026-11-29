@@ -1,0 +1,10 @@
+.idea
+**/*.csv
+**/.DS_Store
+**/__pycache__/
+Lin et al 2025.pdf
+Protein-FN/
+Dataset.csv
+Dataset.numbers
+Prot-FNC.pte
+main.cpp
