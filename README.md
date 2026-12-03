@@ -21,6 +21,7 @@ You will need an environment with Python 3.10+ (used v. 3.13.18) and the followi
 | Pandas | 3.0.1 |
 | TorchMetrics | 1.8.2 |
 | Core ML Tools* | 9.0 |
+| ExecuTorch* | 1.1.0 |
 
 *Only required for `Conversion.py`.
  
@@ -42,7 +43,7 @@ With the dataset prepared, run the script `Training.py`. It will:
 
 
 ## Conversion
-Optionally, run `Conversion.py` to convert the trained PyTorch model to a [Core ML](https://developer.apple.com/documentation/coreml/getting-a-core-ml-model) model package. The full model, stored in Float16 precision, is under 60 KB.
+Optionally, run `Conversion.py` to convert the trained PyTorch model to both a [Core ML](https://developer.apple.com/documentation/coreml/getting-a-core-ml-model) model package and an [ExecuTorch](https://docs.pytorch.org/executorch/1.1/runtime-overview.html) program file. The full model, stored in Float16 precision, is under 60 KB.
 
 ## Performance
 
@@ -79,3 +80,6 @@ output = prediction.probabilities
 ```
 
 ![Screenshot](<Prot-FNC Demo/Prot-FNC Demo/Assets.xcassets/Screenshot.imageset/Screenshot.png>)
+
+## ExecuTorch (RP Pico 2)
+Follow the steps [here](https://github.com/mpcastro695/Prot-LOC#executorch-rp-pico-2) to compile the .pte model file and ExecuTorch runtime into a .uf2 file (`executorch_pico.uf2`) that can be flashed onto a RP Pico 2.

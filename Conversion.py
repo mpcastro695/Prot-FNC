@@ -3,8 +3,8 @@ from Model import SeqCNN, vocab_from_file, MAX_SEQ_LEN
 import coremltools as ct
 import numpy as np
 
-# from executorch.exir import EdgeCompileConfig, to_edge
-# from torch.export import export
+from executorch.exir import EdgeCompileConfig, to_edge
+from torch.export import export
 
 NUM_CLASSES = 6
 
@@ -56,24 +56,24 @@ print("\nCongrats on the new Core ML model!\n")
  Convert PyTorch model to ExecuTorch format for inference on RP2350 devices.
 """
 
-# # --- Export Torch model and convert to ExecuTorch ---
-# model.half().to("cpu").eval()
-# with torch.no_grad():
-#     exported_program = export(model, (example_input,))
-#
-# edge_config = EdgeCompileConfig(_check_ir_validity=False)
-# edge_manager = to_edge(exported_program, compile_config=edge_config)
-# et_program = edge_manager.to_executorch()
-#
-# # Find planned size for activation buffer
-# execution_plan = et_program.executorch_program.execution_plan[0]
-#
-# # --- Write binary to .pte file ---
-# with open("Prot-FNC.pte", "wb") as f:
-#     f.write(et_program.buffer)
-# model_size_kb = len(et_program.buffer) / 1024
-# print("\nCongrats on the new ExecuTorch model!")
-# print(f"Model size: {model_size_kb:.1f} KB")
-# print(f"Planned Activation Buffer: {execution_plan.non_const_buffer_sizes[1] / 1024} KB")
+# --- Export Torch model and convert to ExecuTorch ---
+model.half().to("cpu").eval()
+with torch.no_grad():
+    exported_program = export(model, (example_input,))
+
+edge_config = EdgeCompileConfig(_check_ir_validity=False)
+edge_manager = to_edge(exported_program, compile_config=edge_config)
+et_program = edge_manager.to_executorch()
+
+# Find planned size for activation buffer
+execution_plan = et_program.executorch_program.execution_plan[0]
+
+# --- Write binary to .pte file ---
+with open("Prot-FNC.pte", "wb") as f:
+    f.write(et_program.buffer)
+model_size_kb = len(et_program.buffer) / 1024
+print("\nCongrats on the new ExecuTorch model!")
+print(f"Model size: {model_size_kb:.1f} KB")
+print(f"Planned Activation Buffer: {execution_plan.non_const_buffer_sizes[1] / 1024} KB")
 
 
